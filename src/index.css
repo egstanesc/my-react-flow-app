@@ -1,0 +1,186 @@
+:root {
+  --font-stack: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  --line-height: 1.5;
+  --font-weight-base: 400;
+
+  /* Dark theme color tokens */
+  --canvas-bg: #0b1220; /* page / canvas background */
+  --surface: #e1e1e1; /* light surface for nodes (near-white) */
+  --surface-text: #0b1220; /* text color on light node surfaces */
+  --details-surface: #ffffff; /* Node Details panel surface (distinct from node surface) */
+  --details-text: #0b1220; /* text color for details panel */
+  --muted: #94a3b8;
+
+  /* element color tokens (darker variants) */
+  --hazard: #cf6679;
+  --hazard-hover: #ff8fa3;
+  --top-event: #ffb86b;
+  --top-event-hover: #ffcf9a;
+  --threat: #ff9e64;
+  --threat-hover: #ffc58a;
+  --consequence: #c792ea;
+  --consequence-hover: #d7a8f2;
+  --preventive: #6bd5a8;
+  --preventive-hover: #8be6bf;
+  --mitigative: #66c2ff;
+  --mitigative-hover: #9ed6ff;
+  --degradation-factor: #ffd166;
+  --degradation-factor-hover: #ffe495;
+  --degradation-control: #7be3c7;
+  --degradation-control-hover: #9ff0d8;
+
+  --element-color-on: #ffffff;
+  --element-radius: 12px;
+  --element-shadow: 0 8px 24px rgba(2,6,23,0.06);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  font-family: var(--font-stack);
+  line-height: var(--line-height);
+  font-weight: var(--font-weight-base);
+  background: var(--canvas-bg);
+  color: var(--element-color-on);
+}
+
+.element {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 140px;
+  max-width: 320px;
+  padding: 1rem;
+  box-sizing: border-box;
+  font-weight: 600;
+  font-size: 1rem;
+  border-radius: var(--element-radius);
+  color: var(--surface-text);
+  text-transform: none;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+  box-shadow: var(--element-shadow);
+  border: 1px solid rgba(255,255,255,0.06);
+  text-align: center;
+  /* allow handles to render outside the node border */
+  overflow: visible;
+  position: relative; /* ensures handles are positioned relative to the node root */
+  word-break: break-word;
+  white-space: pre-line;
+}
+
+/* Ensure node surface uses the surface variable so nodes are brighter */
+.element {
+  background: var(--surface);
+  border: 1px solid rgba(2,6,23,0.06);
+}
+
+.element:focus-visible {
+  outline: 3px solid #1E90FF;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(30,144,255,0.15);
+}
+
+.node-label {
+  font-family: 'Inter', 'Segoe UI', 'Helvetica Neue', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--surface-text);
+  letter-spacing: 0.3px;
+  line-height: 1.4;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
+  overflow-wrap: break-word;
+  white-space: pre-line;
+  padding: 0 4px;
+  max-width: 90%;
+  box-sizing: border-box;
+}
+
+/* Ensure React Flow's default node text is light in dark theme */
+.react-flow__node-default {
+  color: var(--element-color-on);
+}
+
+/* React Flow canvas background */
+.react-flow {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent), var(--canvas-bg);
+}
+
+/* Shared SVG-node layout used by custom nodes */
+.svg-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.5rem;
+  box-sizing: border-box;
+  overflow: visible; /* allow handles to render at the border */
+  position: relative; /* handles are positioned relative to this container */
+  min-width: 120px;
+}
+
+.svg-node__graphic {
+  display: block;
+  width: 120px;
+  max-width: 100%;
+  height: auto;
+  pointer-events: none; /* ensure svg doesn't block handle interactions */
+}
+
+/* Smooth transition when node hover changes the svg background color */
+.svg-node__graphic .svg-bg {
+  transition: fill 160ms ease;
+}
+
+.svg-node .react-flow__handle {
+  pointer-events: auto;
+  z-index: 4;
+}
+
+.svg-node .node-label {
+  text-align: center;
+  width: 100%;
+}
+
+/* Map node classes to their SVG colors and hover variants */
+.hazard .svg-node__graphic .svg-bg,
+.hazard .svg-node__graphic.svg-bg { fill: var(--hazard); }
+.hazard:hover .svg-node__graphic .svg-bg,
+.hazard:hover .svg-node__graphic.svg-bg { fill: var(--hazard-hover); }
+
+.threat .svg-node__graphic .svg-bg,
+.threat .svg-node__graphic.svg-bg { fill: var(--threat); }
+.threat:hover .svg-node__graphic .svg-bg,
+.threat:hover .svg-node__graphic.svg-bg { fill: var(--threat-hover); }
+
+.top-event .svg-node__graphic .svg-bg,
+.top-event .svg-node__graphic.svg-bg { fill: var(--top-event); }
+.top-event:hover .svg-node__graphic .svg-bg,
+.top-event:hover .svg-node__graphic.svg-bg { fill: var(--top-event-hover); }
+
+.consequence .svg-node__graphic .svg-bg,
+.consequence .svg-node__graphic.svg-bg { fill: var(--consequence); }
+.consequence:hover .svg-node__graphic .svg-bg,
+.consequence:hover .svg-node__graphic.svg-bg { fill: var(--consequence-hover); }
+
+.preventive-barrier .svg-node__graphic .svg-bg,
+.preventive-barrier .svg-node__graphic.svg-bg { fill: var(--preventive); }
+.preventive-barrier:hover .svg-node__graphic .svg-bg,
+.preventive-barrier:hover .svg-node__graphic.svg-bg { fill: var(--preventive-hover); }
+
+.mitigative-barrier .svg-node__graphic .svg-bg,
+.mitigative-barrier .svg-node__graphic.svg-bg { fill: var(--mitigative); }
+.mitigative-barrier:hover .svg-node__graphic .svg-bg,
+.mitigative-barrier:hover .svg-node__graphic.svg-bg { fill: var(--mitigative-hover); }
+
+.degradation-factor .svg-node__graphic .svg-bg,
+.degradation-factor .svg-node__graphic.svg-bg { fill: var(--degradation-factor); }
+.degradation-factor:hover .svg-node__graphic .svg-bg,
+.degradation-factor:hover .svg-node__graphic.svg-bg { fill: var(--degradation-factor-hover); }
+
+.degradation-control .svg-node__graphic .svg-bg,
+.degradation-control .svg-node__graphic.svg-bg { fill: var(--degradation-control); }
+.degradation-control:hover .svg-node__graphic .svg-bg,
+.degradation-control:hover .svg-node__graphic.svg-bg { fill: var(--degradation-control-hover); }
